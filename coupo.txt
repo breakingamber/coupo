@@ -1,0 +1,15 @@
+if monstername crate
+    skill 7585
+    usequeue louder than bomb
+endif
+if monstername grasper || monstername headstack || monstername old soul || monstername roaster || monstername balor || monstername Evisceratee || monstername zippergut || monstername yodeler
+    skill 7585
+    skill saucegeyser
+    skill saucegeyser
+endif
+if monstername liquid soul
+    skill saucegeyser
+    skill saucegeyser
+endif
+
+abort
