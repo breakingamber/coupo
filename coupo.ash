@@ -82,6 +82,10 @@ void main(int turns){
                 set_property("heartstoneLetters", "");
             }
 
+            if (!have_equipped($item[Heartstone])){
+                abort("Heartstone is not equipped.");
+            }
+
             if(minimumAdvs < my_adventures() && coordMap contains heartstoneLetters){
                 preAdv();
                 visit_url(coordMap[heartstoneLetters], false);
