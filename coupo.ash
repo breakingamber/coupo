@@ -1,13 +1,18 @@
-/*GHR (Grody Horror Restaurant) 128, 39
+/*
+The Ruined Horror Gazebo at 410,-554
 crate
-B(LF) (Boreal Leg-Freezing Quarry) 568 538
-EYL (Exothermic Yule-Log Ziggurat) 16, -124
+The Loathsome Blood Quarry at 557,-540
+The Yawning Evil Ziggurat at 288,-335
 
 http://127.0.0.1:60080/crimbo26.php?action=adventure&pos=128, 39
 http://127.0.0.1:60080/crimbo26.php?action=adventure&pos=568, 538
 http://127.0.0.1:60080/crimbo26.php?action=adventure&pos=16,-124
 
 Grasper, Headstack, Old Soul, Roaster
+GHO
+GRO
+GRH
+HOR
 
 Balor (Liquid Soul, Quisling Souls)
 Yodeler, Evisceratee, Zippergut
@@ -58,10 +63,10 @@ void preAdv(){
 }
 
 string[string] coordMap = {
-    "": "crimbo26.php?action=adventure&pos=128,39",
+    "": "crimbo26.php?action=adventure&pos=410,-554",
     "S": "adventure.php?snarfblat=240",
-    "SA": "crimbo26.php?action=adventure&pos=568,538",
-    "SAL": "crimbo26.php?action=adventure&pos=16,-124"
+    "SA": "crimbo26.php?action=adventure&pos=557,-540",
+    "SAL": "crimbo26.php?action=adventure&pos=288,-335"
 };
 
 void main(int turns){
@@ -80,6 +85,7 @@ void main(int turns){
 
             if(length(heartstoneLetters) == 4){
                 set_property("heartstoneLetters", "");
+                heartstoneLetters = "";
             }
 
             if (!have_equipped($item[Heartstone])){
@@ -89,6 +95,9 @@ void main(int turns){
             if(minimumAdvs < my_adventures() && coordMap contains heartstoneLetters){
                 preAdv();
                 visit_url(coordMap[heartstoneLetters], false);
+                cli_execute("skill cannelloni cocoon");
+            } else if (minimumAdvs >= my_adventures()){
+                abort("Ran " + turns.to_string() + " adventures");
             }
             else{
                 abort("Heartstone string is off!");
