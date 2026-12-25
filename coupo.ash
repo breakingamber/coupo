@@ -76,27 +76,27 @@ void main(int turns){
         set_auto_attack("coupo");
     }
 
-    int startingAdvs = my_adventures();
-    int minimumAdvs = startingAdvs - turns;
+   int startingAdvs = total_turns_played();
+    int endingAdvs = total_turns_played() + turns;
 
-    while (minimumAdvs < my_adventures()){
+    while (total_turns_played() < endingAdvs){
         foreach heartstoneString, url in coordMap{
             string heartstoneLetters = get_property("heartstoneLetters");
 
             if(length(heartstoneLetters) == 4){
                 set_property("heartstoneLetters", "");
                 heartstoneLetters = "";
+				print("Clearing heartstone letters", "blue");
             }
 
             if (!have_equipped($item[Heartstone])){
                 abort("Heartstone is not equipped.");
             }
 
-            if(minimumAdvs < my_adventures() && coordMap contains heartstoneLetters){
+            if(total_turns_played() < endingAdvs && coordMap contains heartstoneLetters){
                 preAdv();
                 visit_url(coordMap[heartstoneLetters], false);
-                cli_execute("skill cannelloni cocoon");
-            } else if (minimumAdvs >= my_adventures()){
+            } else if (total_turns_played() >= endingAdvs){
                 abort("Ran " + turns.to_string() + " adventures");
             }
             else{
